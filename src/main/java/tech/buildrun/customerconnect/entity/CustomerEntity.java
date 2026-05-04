@@ -19,7 +19,7 @@ public class CustomerEntity {
     private String fullName;
 
     @Column(name= "cpf", unique = true)
-    private Long cpf;
+    private String cpf;
 
     @Column(name = "email", unique = true)
     private String email;
@@ -54,11 +54,11 @@ public class CustomerEntity {
         this.fullName = fullName;
     }
 
-    public Long getCpf() {
+    public String getCpf() {
         return cpf;
     }
 
-    public void setCpf(Long cpf) {
+    public void setCpf(String cpf) {
         this.cpf = cpf;
     }
 
