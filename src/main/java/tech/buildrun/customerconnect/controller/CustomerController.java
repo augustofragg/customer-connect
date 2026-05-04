@@ -1,11 +1,18 @@
 package tech.buildrun.customerconnect.controller;
 
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import tech.buildrun.customerconnect.controller.dto.CreateCustomerDto;
+import tech.buildrun.customerconnect.entity.CustomerEntity;
 import tech.buildrun.customerconnect.service.CustomerService;
 
+import java.net.URI;
+
 @RestController
-@RequestMapping(name = "/customers")
+@RequestMapping(value = "/customers")
 public class CustomerController {
 
     private final CustomerService customerService;
@@ -14,5 +21,13 @@ public class CustomerController {
         this.customerService = customerService;
     }
 
+    @PostMapping
+    public ResponseEntity<Void> createCustomer(@RequestBody CreateCustomerDto dto) {
 
+        CustomerEntity customer = customerService.createCustomer(dto);
+
+        return ResponseEntity.created(
+                URI.create("/customers/" + customer.getId())
+        ).build();
+    }
 }
