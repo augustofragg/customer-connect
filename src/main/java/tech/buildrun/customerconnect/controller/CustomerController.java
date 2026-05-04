@@ -10,6 +10,7 @@ import tech.buildrun.customerconnect.entity.CustomerEntity;
 import tech.buildrun.customerconnect.service.CustomerService;
 
 import java.net.URI;
+import java.util.Optional;
 
 @RestController
 @RequestMapping(value = "/customers")
@@ -47,6 +48,16 @@ public class CustomerController {
                 customerPage.getTotalElements(),
                 customerPage.getTotalPages()
         )));
+    }
+
+    @GetMapping("/{customerId}")
+    public ResponseEntity<CustomerEntity> findById(@PathVariable Long customerId) {
+
+        Optional<CustomerEntity> customer = customerService.findById(customerId);
+
+        return customer.isPresent() ?
+                ResponseEntity.ok(customer.get()) :
+                ResponseEntity.notFound().build();
     }
 
 }
