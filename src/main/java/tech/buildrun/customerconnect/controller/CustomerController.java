@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import tech.buildrun.customerconnect.controller.dto.ApiResponse;
 import tech.buildrun.customerconnect.controller.dto.CreateCustomerDto;
 import tech.buildrun.customerconnect.controller.dto.PaginationResponse;
+import tech.buildrun.customerconnect.controller.dto.UpdateCustomerDto;
 import tech.buildrun.customerconnect.entity.CustomerEntity;
 import tech.buildrun.customerconnect.service.CustomerService;
 
@@ -59,5 +60,27 @@ public class CustomerController {
                 ResponseEntity.ok(customer.get()) :
                 ResponseEntity.notFound().build();
     }
+
+    @PutMapping("/{customerId}")
+    public ResponseEntity<Void> updateById(@PathVariable Long customerId,
+                                               @RequestBody UpdateCustomerDto dto) {
+
+        Optional<CustomerEntity> customerUpdate = customerService.updateById(customerId,dto);
+
+        return customerUpdate.isPresent() ?
+            ResponseEntity.noContent().build() :
+                ResponseEntity.notFound().build();
+    }
+
+    @DeleteMapping("/{customerId}")
+    public ResponseEntity<Void> deleteById(@PathVariable Long customerId) {
+
+        boolean deleted = customerService.deleteById(customerId);
+
+        return deleted ?
+                ResponseEntity.noContent().build() :
+                ResponseEntity.notFound().build();
+    }
+
 
 }
